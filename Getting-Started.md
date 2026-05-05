@@ -4,6 +4,7 @@
 1. <a href="#install">Install the module</a>
 1. <a href="#resource">Prepare a class-based DSC resource</a>
 1. <a href="#generate">Generate an adapted resource manifest</a>
+1. <a href="#discovery">How DSC discovers adapted resource manifests</a>
 1. <a href="#bundle">Create a resource manifest list</a>
 1. <a href="#next">Next steps</a>
 
@@ -13,7 +14,7 @@
 
 - **PowerShell** — use PowerShell 7 or Windows PowerShell, depending on your
   module authoring workflow.
-- **Microsoft DSC** — install the DSC v3 engine when you want to test the
+- **Microsoft DSC** — install the DSC executable when you want to test the
   generated manifests with DSC. See the [official installation guide][01].
 - **A PowerShell class-based DSC resource** — the resource must use
   `[DscResource()]` on the class and `[DscProperty()]` on resource properties.
@@ -114,6 +115,27 @@ schema information through commands such as:
 dsc resource schema --resource ExampleModule/ExampleResource
 ```
 
+<a name="discovery" />
+
+## How DSC discovers adapted resource manifests
+
+Microsoft DSC discovers PowerShell adapted resource manifests through the
+[PowerShell discovery extension][03]. The extension reads `$env:PSModulePath`
+and searches those module paths for DSC manifest files, including adapted
+resource manifest files.
+
+Publish the generated manifest files with your PowerShell module. When users
+install the module from PowerShell Gallery, the module installation path is on
+`$env:PSModulePath`. DSC can then find the manifest during resource discovery
+and use the metadata for resource listing, schema lookup, and execution.
+
+For example, after the module is installed and available through
+`$env:PSModulePath`, DSC can use the manifest schema with:
+
+```powershell
+dsc resource schema --resource ExampleModule/ExampleResource
+```
+
 <a name="bundle" />
 
 ## Create a resource manifest list
@@ -141,5 +163,6 @@ post-processing.
   provider concepts.
 
 <!-- Link references -->
-[01]: https://learn.microsoft.com/en-us/powershell/dsc/installation?view=dsc-3.0
+[01]: https://learn.microsoft.com/en-us/powershell/dsc/overview?view=dsc-3.0#installation
 [02]: https://learn.microsoft.com/en-us/powershell/dsc/overview?view=dsc-3.0
+[03]: https://github.com/PowerShell/DSC/blob/main/extensions/powershell/powershell.discover.ps1

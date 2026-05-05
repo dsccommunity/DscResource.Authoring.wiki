@@ -6,6 +6,7 @@
 1. <a href="#override-description">Override schema descriptions</a>
 1. <a href="#json-schema">Add JSON schema constraints</a>
 1. <a href="#readonly">Generate read-only properties</a>
+1. <a href="#publish">Publish manifests with a module</a>
 
 <a name="overview" />
 
@@ -110,4 +111,28 @@ schema:
     "description": "The current status returned by the resource."
   }
 }
+```
+
+<a name="publish" />
+
+## Publish manifests with a module
+
+Place adapted resource manifest files in the module that you publish to
+PowerShell Gallery. The PowerShell discovery extension searches paths from
+`$env:PSModulePath` for DSC manifest files. When the module is installed, DSC
+can discover those manifests from the installed module path.
+
+Example module layout:
+
+```text
+ExampleModule/
+    ExampleModule.psd1
+    ExampleModule.psm1
+    ExampleModule.ExampleResource.dsc.adaptedResource.json
+```
+
+After installation, DSC can use the manifest metadata for schema lookup:
+
+```powershell
+dsc resource schema --resource ExampleModule/ExampleResource
 ```

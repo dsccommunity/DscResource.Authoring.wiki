@@ -18,6 +18,13 @@ manifests improve DSC resource discovery and execution speed by giving `dsc.exe`
 metadata up front. They also provide schema context so commands such as
 `dsc resource schema --resource <resource-type>` can return the resource schema.
 
+Microsoft DSC discovers PowerShell adapted resource manifests through the
+[PowerShell discovery extension][02]. The extension searches module paths from
+`$env:PSModulePath` for DSC manifest files, including adapted resource manifest
+files. When you publish these files with your PowerShell module and users
+install the module from PowerShell Gallery, DSC can discover the manifests from
+the installed module path.
+
 The module reads PowerShell source files and module manifests, discovers classes
 marked with `[DscResource()]`, extracts resource properties and capabilities,
 and creates JSON-compatible manifest objects.
@@ -40,6 +47,8 @@ Microsoft DSC v3.
 - **Improve DSC discovery and execution** — produce manifest files that give
 	`dsc.exe` resource metadata and schema information before it invokes the
 	resource.
+- **Publish with modules** — ship adapted resource manifests in your module so
+	the PowerShell discovery extension can find them through `$env:PSModulePath`.
 - **Support resource schema commands** — provide schema context for commands
 	such as `dsc resource schema --resource <resource-type>`.
 
@@ -76,3 +85,4 @@ Start with [[Getting Started]], then review [[Examples]] and the
 
 <!-- Link references -->
 [01]: https://learn.microsoft.com/en-us/powershell/dsc/overview?view=dsc-3.0
+[02]: https://github.com/PowerShell/DSC/blob/main/extensions/powershell/powershell.discover.ps1
