@@ -57,7 +57,10 @@ DSC resource with and without an adapted resource manifest across four areas:
 how discovery is triggered, when schema information becomes available, the
 first-run cost, and authoring tool support.
 
-![Comparison of DSC resource discovery and execution with and without an adapted resource manifest](images/dsc-adapted-resource-manifest.png)
+<p align="center">
+  <img src="images/dsc-adapted-resource-manifest.png" alt="Comparison of DSC resource discovery and execution with and without an adapted resource manifest" /><br/>
+  <em>Figure 1: DSC resource discovery and execution (with and without an adapted resource manifest.)</em>
+</p>
 
 Without a manifest, DSC must spawn the PowerShell adapter at runtime, make a
 second adapter call to retrieve the schema (if it even can), and load all modules on
