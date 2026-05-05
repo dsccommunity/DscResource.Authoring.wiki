@@ -56,14 +56,14 @@ Microsoft DSC v3.
 
 ## Available commands
 
-| Command | Description |
-|---------|-------------|
-| `New-DscAdaptedResourceManifest` | Creates adapted resource manifest objects from class-based PowerShell DSC resources. |
-| `Import-DscAdaptedResourceManifest` | Imports adapted resource manifest objects from `.dsc.adaptedResource.json` files. |
-| `Import-DscResourceManifest` | Imports a DSC resource manifest list from a `.dsc.manifests.json` file. |
-| `New-DscPropertyOverride` | Creates a `DscPropertyOverride` object for use with `Update-DscAdaptedResourceManifest`. |
-| `New-DscResourceManifest` | Creates a DSC resource manifests list for bundling multiple resources in a single file. |
-| `Update-DscAdaptedResourceManifest` | Applies post-processing overrides to adapted resource manifest objects. |
+| Command                             | Description                                                                              |
+|-------------------------------------|------------------------------------------------------------------------------------------|
+| `New-DscAdaptedResourceManifest`    | Creates adapted resource manifest objects from class-based PowerShell DSC resources.     |
+| `Import-DscAdaptedResourceManifest` | Imports adapted resource manifest objects from `.dsc.adaptedResource.json` files.        |
+| `Import-DscResourceManifest`        | Imports a DSC resource manifest list from a `.dsc.manifests.json` file.                  |
+| `New-DscPropertyOverride`           | Creates a `DscPropertyOverride` object for use with `Update-DscAdaptedResourceManifest`. |
+| `New-DscResourceManifest`           | Creates a DSC resource manifests list for bundling multiple resources in a single file.  |
+| `Update-DscAdaptedResourceManifest` | Applies post-processing overrides to adapted resource manifest objects.                  |
 
 See [[Command Reference]] for syntax and usage details.
 
