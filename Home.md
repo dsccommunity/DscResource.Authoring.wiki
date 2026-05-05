@@ -52,6 +52,20 @@ Microsoft DSC v3.
 - **Support resource schema commands** — provide schema context for commands
 	such as `dsc resource schema --resource <resource-type>`.
 
+The diagram below shows the concrete differences between running a PowerShell
+DSC resource with and without an adapted resource manifest across four areas:
+how discovery is triggered, when schema information becomes available, the
+first-run cost, and authoring tool support.
+
+![Comparison of DSC resource discovery and execution with and without an adapted resource manifest](images/dsc-adapted-resource-manifest.png)
+
+Without a manifest, DSC must spawn the PowerShell adapter at runtime, make a
+second adapter call to retrieve the schema (if it even can), and load all modules on
+`$env:PSModulePath` before the resource can run. With a manifest, discovery is
+a file read, the schema is embedded in the manifest, PowerShell startup cost
+is eliminated, and VS Code can provide IntelliSense immediately from the
+embedded schema.
+
 <a name="commands" />
 
 ## Available commands
