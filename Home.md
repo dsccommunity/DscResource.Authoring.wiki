@@ -1,4 +1,4 @@
-<sup>*DscResource.Authoring v0.2.0*</sup>
+<sup>*DscResource.Authoring v0.2.1-preview0001*</sup>
 
 `DscResource.Authoring` is a PowerShell module for authoring Microsoft Desired
 State Configuration (DSC) resources. It helps module authors create DSC v3
